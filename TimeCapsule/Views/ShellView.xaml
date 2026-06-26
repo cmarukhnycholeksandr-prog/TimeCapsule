@@ -1,0 +1,189 @@
+<Window x:Class="TimeCapsule.Views.ShellView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:TimeCapsule.ViewModels"
+        xmlns:pages="clr-namespace:TimeCapsule.Views.Pages"
+        Title="{DynamicResource AppTitle}"
+        Width="1200" Height="760"
+        MinWidth="960" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBgBrush}">
+
+    <!-- DataTemplate: ViewModel → UserControl (без code-behind логіки) -->
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:MyCapsulesViewModel}">
+            <pages:MyCapsulesPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProfileViewModel}">
+            <pages:ProfilePage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AboutViewModel}">
+            <pages:AboutPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <pages:DashboardPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:UserManagementViewModel}">
+            <pages:UserManagementPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AllCapsulesViewModel}">
+            <pages:AllCapsulesPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AccessLogsViewModel}">
+            <pages:AccessLogsPage/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ══════════ САЙДБАР ══════════ -->
+        <Border Grid.Column="0"
+                Background="{DynamicResource SidebarBgBrush}"
+                BorderBrush="{DynamicResource Border1Brush}"
+                BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Логотип -->
+                <Border Grid.Row="0" Padding="20,24,20,16"
+                        BorderBrush="{DynamicResource Border1Brush}" BorderThickness="0,0,0,1">
+                    <StackPanel>
+                        <TextBlock Text="⏳" FontSize="32" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{DynamicResource AppTitle}"
+                                   FontSize="15" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   HorizontalAlignment="Center" Margin="0,6,0,2"/>
+                        <TextBlock Text="{DynamicResource AppSubtitle}"
+                                   FontSize="10" Foreground="{DynamicResource TextMutedBrush}"
+                                   HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Навігація -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="10,12">
+                    <StackPanel>
+                        <!-- Загальні сторінки -->
+                        <Button Content="{DynamicResource NavMyCapsules}"
+                                Style="{StaticResource NavButtonStyle}"
+                                Command="{Binding GoMyCapsulesCommand}"/>
+                        <Button Content="{DynamicResource NavProfile}"
+                                Style="{StaticResource NavButtonStyle}"
+                                Command="{Binding GoProfileCommand}"/>
+                        <Button Content="{DynamicResource NavAbout}"
+                                Style="{StaticResource NavButtonStyle}"
+                                Command="{Binding GoAboutCommand}"/>
+
+                        <!-- Адмін секція -->
+                        <Border Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"
+                                Margin="0,16,0,0">
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource NavAdminSection}"
+                                           FontSize="10" FontWeight="Bold"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           Margin="12,0,0,8"/>
+                                <Button Content="{DynamicResource NavDashboard}"
+                                        Style="{StaticResource NavButtonStyle}"
+                                        Command="{Binding GoDashboardCommand}"/>
+                                <Button Content="{DynamicResource NavUserMgmt}"
+                                        Style="{StaticResource NavButtonStyle}"
+                                        Command="{Binding GoUserManagementCommand}"/>
+                                <Button Content="{DynamicResource NavAllCapsules}"
+                                        Style="{StaticResource NavButtonStyle}"
+                                        Command="{Binding GoAllCapsulesCommand}"/>
+                                <Button Content="{DynamicResource NavAccessLogs}"
+                                        Style="{StaticResource NavButtonStyle}"
+                                        Command="{Binding GoAccessLogsCommand}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Низ: юзер + тема/мова + вихід -->
+                <Border Grid.Row="2" Padding="12,12"
+                        BorderBrush="{DynamicResource Border1Brush}" BorderThickness="0,1,0,0">
+                    <StackPanel>
+                        <!-- Перемикачі теми та мови -->
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Style="{StaticResource ToggleButtonStyle}"
+                                    Command="{Binding ToggleThemeCommand}" Margin="0,0,4,0">
+                                <Button.Content>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="🌙 Темна"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding CurrentTheme}" Value="Light">
+                                                        <Setter Property="Text" Value="☀️ Світла"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Button.Content>
+                            </Button>
+                            <Button Grid.Column="1" Style="{StaticResource ToggleButtonStyle}"
+                                    Command="{Binding ToggleLanguageCommand}" Margin="4,0,0,0">
+                                <Button.Content>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="🇺🇦 УКР"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding CurrentLanguage}" Value="English">
+                                                        <Setter Property="Text" Value="🇬🇧 ENG"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Button.Content>
+                            </Button>
+                        </Grid>
+
+                        <!-- Ім'я + роль -->
+                        <Border Background="{DynamicResource Surface3Brush}" CornerRadius="8" Padding="10,8" Margin="0,0,0,8">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Username}"
+                                           FontWeight="SemiBold" FontSize="13"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock FontSize="11" Foreground="{DynamicResource AccentBrush}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="Користувач"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsAdmin}" Value="True">
+                                                    <Setter Property="Text" Value="⭐ Адміністратор"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="{DynamicResource NavLogout}"
+                                Style="{StaticResource NavButtonDangerStyle}"
+                                Command="{Binding LogoutCommand}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ══════════ КОНТЕНТ ══════════ -->
+        <ContentControl Grid.Column="1"
+                        Content="{Binding CurrentPage}"
+                        Focusable="False"/>
+    </Grid>
+</Window>

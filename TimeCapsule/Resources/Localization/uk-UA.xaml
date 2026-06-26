@@ -1,0 +1,110 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Загальний UI -->
+    <s:String x:Key="AppTitle"          xmlns:s="clr-namespace:System;assembly=mscorlib">Капсула Часу</s:String>
+    <s:String x:Key="AppSubtitle"       xmlns:s="clr-namespace:System;assembly=mscorlib">Збережи моменти для майбутнього</s:String>
+
+    <!-- Навігація -->
+    <s:String x:Key="NavMyCapsules"     xmlns:s="clr-namespace:System;assembly=mscorlib">🕐  Мої Капсули</s:String>
+    <s:String x:Key="NavProfile"        xmlns:s="clr-namespace:System;assembly=mscorlib">👤  Профіль</s:String>
+    <s:String x:Key="NavAbout"          xmlns:s="clr-namespace:System;assembly=mscorlib">ℹ️  Про Додаток</s:String>
+    <s:String x:Key="NavAdminSection"   xmlns:s="clr-namespace:System;assembly=mscorlib">АДМІНІСТРАТОР</s:String>
+    <s:String x:Key="NavDashboard"      xmlns:s="clr-namespace:System;assembly=mscorlib">📊  Дашборд</s:String>
+    <s:String x:Key="NavUserMgmt"       xmlns:s="clr-namespace:System;assembly=mscorlib">👥  Користувачі</s:String>
+    <s:String x:Key="NavAllCapsules"    xmlns:s="clr-namespace:System;assembly=mscorlib">🗃  Всі Капсули</s:String>
+    <s:String x:Key="NavAccessLogs"     xmlns:s="clr-namespace:System;assembly=mscorlib">📋  Журнал Доступу</s:String>
+    <s:String x:Key="NavLogout"         xmlns:s="clr-namespace:System;assembly=mscorlib">🚪  Вийти</s:String>
+
+    <!-- Авторизація -->
+    <s:String x:Key="LoginWelcome"      xmlns:s="clr-namespace:System;assembly=mscorlib">Ласкаво просимо</s:String>
+    <s:String x:Key="LoginSubtitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Увійдіть або зареєструйтесь</s:String>
+    <s:String x:Key="LoginUsername"     xmlns:s="clr-namespace:System;assembly=mscorlib">Ім'я користувача</s:String>
+    <s:String x:Key="LoginPassword"     xmlns:s="clr-namespace:System;assembly=mscorlib">Пароль</s:String>
+    <s:String x:Key="LoginSignIn"       xmlns:s="clr-namespace:System;assembly=mscorlib">Увійти</s:String>
+    <s:String x:Key="LoginRegister"     xmlns:s="clr-namespace:System;assembly=mscorlib">Зареєструватись</s:String>
+
+    <!-- Загальні дії -->
+    <s:String x:Key="CommonSave"        xmlns:s="clr-namespace:System;assembly=mscorlib">Зберегти</s:String>
+    <s:String x:Key="CommonCancel"      xmlns:s="clr-namespace:System;assembly=mscorlib">Скасувати</s:String>
+    <s:String x:Key="CommonDelete"      xmlns:s="clr-namespace:System;assembly=mscorlib">Видалити</s:String>
+    <s:String x:Key="CommonEdit"        xmlns:s="clr-namespace:System;assembly=mscorlib">Редагувати</s:String>
+    <s:String x:Key="CommonCreate"      xmlns:s="clr-namespace:System;assembly=mscorlib">Створити</s:String>
+    <s:String x:Key="CommonSearch"      xmlns:s="clr-namespace:System;assembly=mscorlib">Пошук...</s:String>
+    <s:String x:Key="CommonAll"         xmlns:s="clr-namespace:System;assembly=mscorlib">Усі</s:String>
+    <s:String x:Key="CommonOpened"      xmlns:s="clr-namespace:System;assembly=mscorlib">Відкриті</s:String>
+    <s:String x:Key="CommonClosed"      xmlns:s="clr-namespace:System;assembly=mscorlib">Закриті</s:String>
+    <s:String x:Key="CommonDateAsc"     xmlns:s="clr-namespace:System;assembly=mscorlib">Дата ↑</s:String>
+    <s:String x:Key="CommonDateDesc"    xmlns:s="clr-namespace:System;assembly=mscorlib">Дата ↓</s:String>
+    <s:String x:Key="CommonNoData"      xmlns:s="clr-namespace:System;assembly=mscorlib">Дані відсутні</s:String>
+    <s:String x:Key="CommonOpen"        xmlns:s="clr-namespace:System;assembly=mscorlib">🔓 Відкрити</s:String>
+    <s:String x:Key="CommonYes"         xmlns:s="clr-namespace:System;assembly=mscorlib">Так</s:String>
+    <s:String x:Key="CommonNo"          xmlns:s="clr-namespace:System;assembly=mscorlib">Ні</s:String>
+
+    <!-- Мої капсули -->
+    <s:String x:Key="CapsulesTitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Мої Капсули</s:String>
+    <s:String x:Key="CapsuleNewTitle"   xmlns:s="clr-namespace:System;assembly=mscorlib">Нова Капсула</s:String>
+    <s:String x:Key="CapsuleEditTitle"  xmlns:s="clr-namespace:System;assembly=mscorlib">Редагування Капсули</s:String>
+    <s:String x:Key="CapsuleName"       xmlns:s="clr-namespace:System;assembly=mscorlib">Назва капсули</s:String>
+    <s:String x:Key="CapsuleUnlockDate" xmlns:s="clr-namespace:System;assembly=mscorlib">Дата розблокування</s:String>
+    <s:String x:Key="CapsuleAttempts"   xmlns:s="clr-namespace:System;assembly=mscorlib">Залишилось спроб</s:String>
+    <s:String x:Key="CapsuleStatusOpen" xmlns:s="clr-namespace:System;assembly=mscorlib">🔓 Відкрита</s:String>
+    <s:String x:Key="CapsuleStatusLock" xmlns:s="clr-namespace:System;assembly=mscorlib">🔒 Закрита</s:String>
+    <s:String x:Key="CapsuleEmpty"      xmlns:s="clr-namespace:System;assembly=mscorlib">Виберіть капсулу або створіть нову</s:String>
+    <s:String x:Key="CapsuleSelectHint" xmlns:s="clr-namespace:System;assembly=mscorlib">Натисніть на капсулу у списку щоб переглянути деталі</s:String>
+
+    <!-- Профіль -->
+    <s:String x:Key="ProfileTitle"      xmlns:s="clr-namespace:System;assembly=mscorlib">Мій Профіль</s:String>
+    <s:String x:Key="ProfileRole"       xmlns:s="clr-namespace:System;assembly=mscorlib">Роль</s:String>
+    <s:String x:Key="ProfileCreated"    xmlns:s="clr-namespace:System;assembly=mscorlib">Дата реєстрації</s:String>
+    <s:String x:Key="ProfileChangePass" xmlns:s="clr-namespace:System;assembly=mscorlib">Змінити пароль</s:String>
+    <s:String x:Key="ProfileNewPass"    xmlns:s="clr-namespace:System;assembly=mscorlib">Новий пароль</s:String>
+    <s:String x:Key="ProfileConfirmPass" xmlns:s="clr-namespace:System;assembly=mscorlib">Підтвердження пароля</s:String>
+    <s:String x:Key="ProfileRoleAdmin"  xmlns:s="clr-namespace:System;assembly=mscorlib">Адміністратор</s:String>
+    <s:String x:Key="ProfileRoleUser"   xmlns:s="clr-namespace:System;assembly=mscorlib">Користувач</s:String>
+
+    <!-- Дашборд (адмін) -->
+    <s:String x:Key="DashTitle"         xmlns:s="clr-namespace:System;assembly=mscorlib">Дашборд</s:String>
+    <s:String x:Key="DashTotalUsers"    xmlns:s="clr-namespace:System;assembly=mscorlib">Всього користувачів</s:String>
+    <s:String x:Key="DashTotalCapsules" xmlns:s="clr-namespace:System;assembly=mscorlib">Всього капсул</s:String>
+    <s:String x:Key="DashOpenCapsules"  xmlns:s="clr-namespace:System;assembly=mscorlib">Відкритих капсул</s:String>
+    <s:String x:Key="DashClosedCapsules" xmlns:s="clr-namespace:System;assembly=mscorlib">Закритих капсул</s:String>
+    <s:String x:Key="DashTotalAttempts" xmlns:s="clr-namespace:System;assembly=mscorlib">Всього спроб відкриття</s:String>
+    <s:String x:Key="DashSuccessful"    xmlns:s="clr-namespace:System;assembly=mscorlib">Успішних відкриттів</s:String>
+    <s:String x:Key="DashRecentActivity" xmlns:s="clr-namespace:System;assembly=mscorlib">Остання активність</s:String>
+
+    <!-- Управління користувачами (адмін) -->
+    <s:String x:Key="UserMgmtTitle"     xmlns:s="clr-namespace:System;assembly=mscorlib">Управління Користувачами</s:String>
+    <s:String x:Key="UserMgmtUsername"  xmlns:s="clr-namespace:System;assembly=mscorlib">Ім'я</s:String>
+    <s:String x:Key="UserMgmtRole"      xmlns:s="clr-namespace:System;assembly=mscorlib">Роль</s:String>
+    <s:String x:Key="UserMgmtCreated"   xmlns:s="clr-namespace:System;assembly=mscorlib">Зареєстровано</s:String>
+    <s:String x:Key="UserMgmtActions"   xmlns:s="clr-namespace:System;assembly=mscorlib">Дії</s:String>
+    <s:String x:Key="UserMgmtMakeAdmin" xmlns:s="clr-namespace:System;assembly=mscorlib">Зробити Адміном</s:String>
+    <s:String x:Key="UserMgmtMakeUser"  xmlns:s="clr-namespace:System;assembly=mscorlib">Зробити Юзером</s:String>
+
+    <!-- Журнал доступу (адмін) -->
+    <s:String x:Key="LogsTitle"         xmlns:s="clr-namespace:System;assembly=mscorlib">Журнал Доступу</s:String>
+    <s:String x:Key="LogsCapsule"       xmlns:s="clr-namespace:System;assembly=mscorlib">Капсула</s:String>
+    <s:String x:Key="LogsDate"          xmlns:s="clr-namespace:System;assembly=mscorlib">Дата спроби</s:String>
+    <s:String x:Key="LogsResult"        xmlns:s="clr-namespace:System;assembly=mscorlib">Результат</s:String>
+    <s:String x:Key="LogsSuccess"       xmlns:s="clr-namespace:System;assembly=mscorlib">✅ Успіх</s:String>
+    <s:String x:Key="LogsFail"          xmlns:s="clr-namespace:System;assembly=mscorlib">❌ Відмовлено</s:String>
+
+    <!-- Про додаток -->
+    <s:String x:Key="AboutTitle"        xmlns:s="clr-namespace:System;assembly=mscorlib">Про Додаток</s:String>
+    <s:String x:Key="AboutDesc"         xmlns:s="clr-namespace:System;assembly=mscorlib">Капсула Часу — додаток для збереження спогадів, послань та медіафайлів з доступом у визначений момент у майбутньому.</s:String>
+    <s:String x:Key="AboutVersion"      xmlns:s="clr-namespace:System;assembly=mscorlib">Версія 1.0.0</s:String>
+    <s:String x:Key="AboutTech"         xmlns:s="clr-namespace:System;assembly=mscorlib">Технології: WPF · .NET 8 · MVVM · CommunityToolkit · BCrypt · JSON</s:String>
+
+    <!-- Нові ключі для реєстрації та вмісту капсул -->
+    <s:String x:Key="RegisterTitle"           xmlns:s="clr-namespace:System;assembly=mscorlib">Реєстрація</s:String>
+    <s:String x:Key="RegisterSubtitle"        xmlns:s="clr-namespace:System;assembly=mscorlib">Створення нового облікового запису</s:String>
+    <s:String x:Key="RegisterConfirmPassword" xmlns:s="clr-namespace:System;assembly=mscorlib">Підтвердження пароля</s:String>
+    <s:String x:Key="RegisterBtn"             xmlns:s="clr-namespace:System;assembly=mscorlib">Зареєструватися</s:String>
+    <s:String x:Key="CapsuleMessage"          xmlns:s="clr-namespace:System;assembly=mscorlib">Секретне повідомлення</s:String>
+    <s:String x:Key="CapsuleAttachment"       xmlns:s="clr-namespace:System;assembly=mscorlib">Прикріплений файл</s:String>
+    <s:String x:Key="CapsuleBrowse"           xmlns:s="clr-namespace:System;assembly=mscorlib">Огляд...</s:String>
+    <s:String x:Key="CapsuleContentLocked"    xmlns:s="clr-namespace:System;assembly=mscorlib">🔒 Вміст заблоковано</s:String>
+    <s:String x:Key="CapsuleContentLockedDesc" xmlns:s="clr-namespace:System;assembly=mscorlib">Ця капсула часу надійно запечатана. Ви зможете відкрити її після настання дати розблокування.</s:String>
+    <s:String x:Key="CapsuleContentOpened"    xmlns:s="clr-namespace:System;assembly=mscorlib">🔓 Вміст капсули</s:String>
+    <s:String x:Key="CapsuleOpenFile"         xmlns:s="clr-namespace:System;assembly=mscorlib">📂 Відкрити файл</s:String>
+</ResourceDictionary>

@@ -1,0 +1,47 @@
+<UserControl x:Class="TimeCapsule.Views.Pages.AboutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource AppBgBrush}">
+    <Grid>
+        <StackPanel MaxWidth="520" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="32">
+            <TextBlock Text="⏳" FontSize="72" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+            <TextBlock Text="{DynamicResource AppTitle}"
+                       FontSize="28" FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"
+                       HorizontalAlignment="Center" Margin="0,0,0,8"/>
+            <TextBlock Text="{DynamicResource AppSubtitle}"
+                       FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}"
+                       HorizontalAlignment="Center" Margin="0,0,0,32"/>
+
+            <Border Background="{DynamicResource CardBgBrush}" CornerRadius="14" Padding="28">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource AboutDesc}"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               FontSize="14" TextWrapping="Wrap" LineHeight="22"
+                               Margin="0,0,0,20"/>
+
+                    <Border Background="{DynamicResource Surface3Brush}" CornerRadius="8" Padding="16,12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource AboutVersion}"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       FontWeight="SemiBold" FontSize="13"/>
+                            <TextBlock Text="{DynamicResource AboutTech}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{DynamicResource Surface3Brush}" CornerRadius="8" Padding="16,12">
+                        <StackPanel>
+                            <TextBlock Text="🔐 Безпека" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13"/>
+                            <TextBlock Text="Паролі зберігаються у вигляді BCrypt-хешів. Дані зберігаються локально у JSON-файлах."
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

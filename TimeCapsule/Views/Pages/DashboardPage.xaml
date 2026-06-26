@@ -1,0 +1,106 @@
+<UserControl x:Class="TimeCapsule.Views.Pages.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource AppBgBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32">
+            <TextBlock Text="{DynamicResource DashTitle}"
+                       FontSize="24" FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,24"/>
+
+            <!-- Stat cards row -->
+            <UniformGrid Columns="3" Margin="0,0,0,24">
+                <Border Style="{StaticResource StatCardStyle}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="👥" FontSize="28"/>
+                        <TextBlock Text="{Binding TotalUsers}" Style="{StaticResource BigStatStyle}"/>
+                        <TextBlock Text="{DynamicResource DashTotalUsers}" Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCardStyle}" Margin="6,0">
+                    <StackPanel>
+                        <TextBlock Text="⏳" FontSize="28"/>
+                        <TextBlock Text="{Binding TotalCapsules}" Style="{StaticResource BigStatStyle}"/>
+                        <TextBlock Text="{DynamicResource DashTotalCapsules}" Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCardStyle}" Margin="12,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="📋" FontSize="28"/>
+                        <TextBlock Text="{Binding TotalAttempts}" Style="{StaticResource BigStatStyle}"/>
+                        <TextBlock Text="{DynamicResource DashTotalAttempts}" Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <UniformGrid Columns="3" Margin="0,0,0,28">
+                <Border Style="{StaticResource StatCardSuccessStyle}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="🔓" FontSize="24"/>
+                        <TextBlock Text="{Binding OpenCapsules}" Style="{StaticResource BigStatStyle}"/>
+                        <TextBlock Text="{DynamicResource DashOpenCapsules}" Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCardDangerStyle}" Margin="6,0">
+                    <StackPanel>
+                        <TextBlock Text="🔒" FontSize="24"/>
+                        <TextBlock Text="{Binding ClosedCapsules}" Style="{StaticResource BigStatStyle}"/>
+                        <TextBlock Text="{DynamicResource DashClosedCapsules}" Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCardStyle}" Margin="12,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="✅" FontSize="24"/>
+                        <TextBlock Text="{Binding SuccessfulAttempts}" Style="{StaticResource BigStatStyle}"/>
+                        <TextBlock Text="{DynamicResource DashSuccessful}" Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Остання активність -->
+            <TextBlock Text="{DynamicResource DashRecentActivity}"
+                       FontSize="16" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12"/>
+            <Border Background="{DynamicResource CardBgBrush}" CornerRadius="12" Padding="0">
+                <ItemsControl ItemsSource="{Binding RecentLogs}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="16,10"
+                                    BorderBrush="{DynamicResource Border1Brush}"
+                                    BorderThickness="0,0,0,1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="120"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding CapsuleId}"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding AttemptDate, StringFormat='dd.MM.yyyy HH:mm'}"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               FontSize="12" VerticalAlignment="Center" Margin="20,0"/>
+                                    <TextBlock Grid.Column="2" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="❌ Відмовлено"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSuccessful}" Value="True">
+                                                        <Setter Property="Text" Value="✅ Успіх"/>
+                                                        <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
